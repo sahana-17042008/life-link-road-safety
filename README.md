@@ -1,75 +1,96 @@
-# React + TypeScript + Vite
+# LIFE-LINK – Emergency Response Coordination Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
+LIFE-LINK is a web-based emergency response coordination dashboard developed as a prototype for the road safety hackathon.
 
-Currently, two official plugins are available:
+It provides a centralized interface for an emergency operator to monitor reported road accident incidents and view demo ambulance and hospital information.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Problem Statement
+During road accidents, coordinating incident information and emergency response resources can be challenging. LIFE-LINK demonstrates how a centralized digital dashboard can help organize this information.
 
-## React Compiler
+## Features
+- Operator login and logout.
+- View reported accident incidents.
+- Monitor incident status.
+- Update incident status and save changes to Supabase.
+- View demo ambulance information and availability.
+- View demo hospital information.
+- Dashboard statistics for incidents, ambulances and hospitals.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technology Stack
+- Frontend: React, TypeScript
+- Build Tool: Vite
+- Backend / Database: Supabase
+- Authentication: Supabase Authentication
+- Version Control: Git and GitHub
 
-## Expanding the ESLint configuration
+## Project Structure
+- `src/App.tsx` – Main emergency dashboard.
+- `src/Login.tsx` – Operator login interface.
+- `src/lib/supabase.ts` – Supabase client configuration.
+- `src/App.css` – Dashboard styling.
+- `src/Login.css` – Login page styling.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Setup Instructions
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. Clone the repository:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+   ```bash
+   git clone https://github.com/sahana-17042008/life-link-road-safety.git
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Open the project folder:
 
-```
+   ```bash
+   cd life-link-road-safety
+   ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+3. Install dependencies:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+   ```bash
+   npm install
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+4. Create a `.env.local` file in the project root:
 
-```
+   ```env
+   VITE_SUPABASE_URL=your_supabase_project_url
+   VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+   ```
+
+5. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+6. Open the local URL displayed in the terminal.
+
+## Database
+The prototype uses Supabase with the following tables:
+
+- `incidents`
+- `ambulances`
+- `hospitals`
+
+Demo records are used to demonstrate dashboard functionality.
+
+## Scope and Limitations
+This submission focuses on the Emergency Control Dashboard module.
+
+- Ambulance and hospital information is fictional demo data.
+- Ambulance assignment and response are not connected to real services.
+- The prototype does not contact emergency services.
+- It is not intended for real-world emergency or medical use.
+
+## Future Enhancements
+- Citizen accident reporting portal.
+- Hospital coordination interface.
+- Real-time location integration.
+- Secure role-based access.
+- AI-assisted incident prioritization.
+
+## Team Project
+Developed as part of the LIFE-LINK road safety hackathon project.
+
+**Note:** This is a demonstration prototype, not a production emergency response system.
